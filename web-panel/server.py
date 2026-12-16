@@ -1,7 +1,7 @@
 import http.server, socketserver, json, subprocess, os, re
 ansi = re.compile(r"\x1b(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])")
 class H(http.server.SimpleHTTPRequestHandler):
-    def __init__(self, *a, **k): super().__init__(*a, directory=os.path.expanduser("$HOME/Desktop/Gemini-CLI-Arabic-Panel/web-panel"), **k)
+    def __init__(self, *a, **k): super().__init__(*a, directory=os.path.dirname(os.path.abspath(__file__)), **k)
     def do_GET(self):
         if self.path == "/screen":
             p = subprocess.run(["tmux","capture-pane","-t","gemini_session","-p","-S","-120"], capture_output=True, text=True)
