@@ -4,3 +4,4 @@ bundle/
 .env
 *.log
 __pycache__/
+web-panel/provider.json
